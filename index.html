@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Spark — бесплатный VPN-клиент для Windows x64. Добавляйте свои серверы, настраивайте маршруты приложений, темы и виджеты."><title>Spark — VPN-клиент для Windows</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<div id="top" class="opening"><div class="pin"><header><a class="brand" href="#top"><img src="logo.svg" alt="">Spark</a><nav><a href="#app">Интерфейс</a><a href="#custom">Оформление</a><a href="#guide">Как начать</a><a href="#faq">Вопросы</a></nav><a class="outline" href="#download">Скачать</a></header>
+
+<section class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="copy"><small><i></i> БЕСПЛАТНЫЙ VPN-КЛИЕНТ ДЛЯ WINDOWS</small>
+<h1>Spark</h1>
+<p>Ваши серверы, ваши маршруты.<br>Выбирайте, какие приложения идут через VPN, а какие — напрямую.</p>
+<div class="actions"><a class="btn" href="#download"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M0 1.8 8 1v7.4H0zm9-.9L18 0v8.4H9zM0 9.5h8V17l-8-.8zm9 0h9V18l-9-.9z"/></svg> Скачать для Windows</a><a href="#app">Интерфейс Spark</a></div></div>
+
+
+</section>
+<div class="strip">VLESS <u>✳</u> VMess <u>✳</u> Trojan <u>✳</u> Shadowsocks <u>✳</u> Hysteria2</div></div></div><main>
+<section id="app"><small>01 &nbsp; / &nbsp; ИНТЕРФЕЙС</small><h2>Spark изнутри</h2>
+<div class="tabs"><button aria-pressed="true">Обзор</button><button>Серверы</button><button>Маршруты</button><button>Логи</button></div>
+<p id="info" aria-live="polite"></p>
+<button id="zoom" aria-label="Увеличить снимок"><img src="home.png" alt="Обзор Spark"></button></section>
+<section id="custom">
+<div><small>02 &nbsp; / &nbsp; ОФОРМЛЕНИЕ</small>
+<h2>Spark в вашем стиле</h2>
+<p>Выберите палитру и посмотрите, как меняется панель настроек.</p>
+<div class="palettes" role="group" aria-label="Палитра Spark">
+<button aria-pressed="true" data-id="3">Холодный туман</button>
+<button aria-pressed="false" data-id="2">Карбон и янтарь</button>
+<button aria-pressed="false" data-id="4">Дымчатый аметист</button>
+</div>
+<h3>Свои цвета и фон</h3>
+<p>Настройте оттенки кнопок, градиента и статуса подключения. Добавьте фото на фон, выберите яркость и размытие, отрегулируйте прозрачность панелей.</p>
+<h3>Виджеты на своих местах</h3>
+<p>Перетащите график скорости ближе к кнопке подключения, растяните список серверов или скройте лишние блоки. Размер и положение каждого виджета можно менять.</p></div>
+<div class="panel"><img width="788" height="1400" src="palette3.jpg" alt="Настройки Spark — Холодный туман"></div>
+</section>
+<section id="guide"><div class="steps"><small>03 &nbsp; / &nbsp; БЫСТРЫЙ СТАРТ</small><h2>Первое подключение</h2>
+<article><h3>Добавьте подписку</h3><p>Откройте «Серверы». Вставьте ссылку от провайдера или ключ своего сервера и нажмите «Добавить». Для скопированной ссылки есть кнопка «Из буфера».</p></article>
+<article><h3>Выберите сервер</h3><p>Проверьте задержку и выберите узел в списке. Значение в миллисекундах показывает, как быстро сервер отвечает на запрос.</p></article>
+<article><h3>Задайте маршруты</h3><p>В разделе «Маршруты и приложения» выберите умный режим для прямого доступа к отдельным сервисам или глобальный для всего трафика. Для конкретной игры можно задать «Без VPN».</p></article>
+<article><h3>Подключитесь</h3><p>Вернитесь в «Обзор» и нажмите «Подключить». Дождитесь статуса «Подключено». На графике появится скорость загрузки и отдачи.</p></article>
+</div></section>
+<section id="faq"><small>04 &nbsp; / &nbsp; FAQ</small><h2>Частые вопросы</h2>
+<details><summary>Сколько стоит Spark?</summary><p>Сам клиент бесплатный. В него не входят серверы. Для подключения понадобится свой ключ или подписка, за которую провайдер может брать плату. Spark поддерживает VLESS, VMess, Trojan, Shadowsocks и Hysteria2.</p></details>
+<details><summary>Какой режим выбрать — TUN или системный прокси?</summary><p>Для маршрутизации приложений используйте TUN. Системный прокси работает только с программами, которые учитывают настройки прокси Windows.</p></details>
+<details><summary>Когда вступают в силу правила приложений?</summary><p>При следующем подключении. «Стандарт» использует обычный маршрут через VPN, «Без VPN» направляет трафик напрямую даже в глобальном режиме, «Только с VPN» задаёт приоритет туннелю.</p></details>
+<details><summary>Что произойдёт при обрыве связи?</summary><p>Сам маршрут «Только с VPN» не блокирует прямое соединение при обрыве. Для блокировки отдельно подтвердите защиту через брандмауэр Windows. Нужны права администратора. Правила действуют сразу и сохраняются после закрытия Spark.</p></details>
+<details><summary>Можно изменить главную панель?</summary><p>Да. Нажмите «Виджеты» в обзоре, чтобы настроить размеры и расположение блоков. Тему и палитру можно изменить в верхней панели.</p></details></section>
+<section id="download"><small>SPARK &nbsp; / &nbsp; V19</small><h2>Скачать Spark</h2><p>Spark для Windows бесплатный. Запустите установщик и следуйте подсказкам. Затем откройте Spark через меню «Пуск». Для подключения подготовьте ссылку на подписку или ключ.</p><a class="btn" href="https://github.com/redegornn-a11y/spark-vpn/releases/download/v19/Spark-Setup-v19.exe">Скачать для Windows</a> <small>EXE · 136 МБ · x64</small></section></main>
+<footer><a class="brand" href="#top"><img src="logo.svg" alt="">Spark</a><button id="season">Зимняя тема</button><a href="#top">Наверх ↑</a></footer>
+<dialog><button aria-label="Закрыть">×</button></dialog><script src="main.js"></script></html>
+
+
+
+
