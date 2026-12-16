@@ -132,3 +132,37 @@ canvas.addEventListener('webglcontextrestored',()=>{draw=createFlow();canvas.cla
 if(!draw)canvas.classList.add('fallback')
 addEventListener('scroll',()=>{if(!draw&&!still.matches)queue()},{passive:true})
 resize()
+if(location.origin==='https://redegornn-a11y.github.io' && location.pathname.startsWith('/spark-vpn/') && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
+ let current,visitor
+ function count(action){
+  const day=new Date(Date.now()+10800000).toISOString().slice(0,10)
+  if(current!==day){
+   current=day
+   visitor=crypto.randomUUID().replaceAll('-','')
+   try{
+    const key='spark:daily'
+    const [saved,id]=(localStorage.getItem(key)||'').split(':')
+    if(saved===day&&/^[a-f0-9]{32}$/.test(id))visitor=id
+    else localStorage.setItem(key,day+':'+visitor)
+   }catch{}
+  }
+  fetch('https://spark-visit-events-19.cutekiwi3.chatgpt.site/event',{
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+   body:action+':'+visitor
+  }).catch(()=>{})
+ }
+ let timer
+ function watch(){
+  clearTimeout(timer)
+  if(!document.hidden)timer=setTimeout(()=>{
+   count('engaged')
+   document.removeEventListener('visibilitychange',watch)
+  },15000)
+ }
+ count('view')
+ watch()
+ document.addEventListener('visibilitychange',watch)
+ $('#download a').addEventListener('click',()=>count('download'))
+ $('#support a').addEventListener('click',()=>count('support'))
+}
+
