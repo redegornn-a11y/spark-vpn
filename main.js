@@ -132,7 +132,22 @@ canvas.addEventListener('webglcontextrestored',()=>{draw=createFlow();canvas.cla
 if(!draw)canvas.classList.add('fallback')
 addEventListener('scroll',()=>{if(!draw&&!still.matches)queue()},{passive:true})
 resize()
-if(location.origin==='https://redegornn-a11y.github.io' && location.pathname.startsWith('/spark-vpn/') && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
+function skipSparkMetrics(){
+ const url=new URL(location.href)
+ const mode=url.searchParams.get('spark-stats')
+ let skip=mode==='off'
+ try{
+  if(mode==='off')localStorage.setItem('spark:metrics-off','1')
+  if(mode==='on')localStorage.removeItem('spark:metrics-off')
+  skip=skip||localStorage.getItem('spark:metrics-off')==='1'
+ }catch{}
+ if(mode==='on'||mode==='off'){
+  url.searchParams.delete('spark-stats')
+  history.replaceState(history.state,'',url.href)
+ }
+ return skip
+}
+if(location.origin==='https://redegornn-a11y.github.io' && location.pathname.startsWith('/spark-vpn/') && !skipSparkMetrics() && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
  let current,visitor
  function count(action){
   const day=new Date(Date.now()+10800000).toISOString().slice(0,10)
