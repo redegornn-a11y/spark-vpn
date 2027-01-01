@@ -99,21 +99,22 @@ h1 sup{display:inline-block;font:600 clamp(14px,1.3vw,20px) Arial;letter-spacing
 .maintenance-tape {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
+  container-type: size;
   overflow: clip;
   pointer-events: none;
   z-index: 20;
 }
 .maintenance-tape p {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   box-sizing: border-box;
   width: 145vmax;
   max-width: none;
   margin: 0;
   padding: clamp(16px, 2.8vmin, 33px) 0;
   transform-origin: center;
-  transform: rotate(atan2(100dvh, 100vw));
+  transform: translate(-50%, -50%) rotate(atan2(100cqh, 100cqw));
   background: #f0bf45;
   box-shadow: 0 5px 20px #0006;
   color: #14110c;
