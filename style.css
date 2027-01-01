@@ -97,29 +97,42 @@ h1 sup{display:inline-block;font:600 clamp(14px,1.3vw,20px) Arial;letter-spacing
 @media(max-width:480px){h1 sup{margin:1em 0 0 .65em}}
 
 .maintenance-tape {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  inset: 0;
   display: grid;
   place-items: center;
-  width: min(94%, 1260px);
-  margin: clamp(26px, 5vw, 72px) auto;
-  padding: clamp(12px, 2vw, 24px) 12px;
-  box-sizing: border-box;
-  transform: rotate(4deg);
-  background: repeating-linear-gradient(128deg, #f8b51f 0 34px, #14110c 34px 68px);
-  background-size: 86.3px 100%;
-  box-shadow: 0 9px 24px #0008;
-  animation: maintenance-flow 2.4s linear infinite;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 20;
 }
 .maintenance-tape p {
+  position: relative;
+  box-sizing: border-box;
+  width: 145vmax;
   max-width: none;
-  padding: .5em .9em;
-  background: #19110b;
-  color: #ff6868;
-  font: 800 clamp(1rem, 2.3vw, 2rem)/1.2 system-ui, sans-serif;
+  margin: 0;
+  padding: clamp(16px, 2.8vmin, 33px) 0;
+  transform-origin: center;
+  transform: rotate(atan2(100dvh, 100vw));
+  background: #f0bf45;
+  box-shadow: 0 5px 20px #0006;
+  color: #14110c;
   text-align: center;
+  font: 800 clamp(14px, 2.3vmin, 28px)/1.2 system-ui, sans-serif;
+  letter-spacing: -.025em;
 }
-@keyframes maintenance-flow { to { background-position: 86.3px 0; } }
+.maintenance-tape p::before,
+.maintenance-tape p::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(4px, .7vmin, 9px);
+  background: repeating-linear-gradient(130deg, #14110c 0 10px, transparent 10px 20px);
+  animation: maintenance-flow 1.7s linear infinite;
+}
+.maintenance-tape p::before { top: 0; }
+.maintenance-tape p::after { bottom: 0; }
+@keyframes maintenance-flow { to { background-position: 31.12px 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .maintenance-tape { animation: none; }
+  .maintenance-tape p::before, .maintenance-tape p::after { animation: none; }
 }
