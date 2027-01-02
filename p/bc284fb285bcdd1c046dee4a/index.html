@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>2026</title>
+<style>html{background:#000;color:#f0e2c6;font:16px system-ui}body{display:grid;min-height:100dvh;place-items:center;margin:0}</style>
+</head><body><p id="status" role="status">Открываем подарок…</p>
+<script>
+(async()=>{
+ const match=location.hash.match(/(?:^#|[&#])(?:gift|tgWebAppStartParam)=([a-f0-9]{64})(?=[&#]|$)/i);
+ if(!match) throw Error();
+ const raw=Uint8Array.from(match[1].match(/../g),part=>parseInt(part,16));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const response=await fetch('gift.bin');
+ if(!response.ok) throw Error();
+ const payload=new Uint8Array(await response.arrayBuffer());
+ const packed=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},key,payload.slice(12));
+ const html=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ document.open();
+ document.write(html);
+ document.close();
+})().catch(()=>{const status=document.getElementById('status');if(status)status.textContent='Открой подарок кнопкой из сообщения в Telegram.';});
+</script></body></html>
